@@ -1,0 +1,20 @@
+010_104_192_116_senate2__admin
+FileName: manage_ec cleared
+============= ---- MSTRPAGE:Page_Init            ---------------  Begin ---- ==
+============= ---- MSTRPAGE:Page_Init            ---------------    End ---- ==
+============================================================ Page_Load Begin ==
+============================================================== Page_Load End ==
+============= ---- MSTRPAGE:Page_Load            ---------------  Begin ---- ==
+================================================= doc_id in the gridview is  ==
+========================================= Document ID from Grid Value is 426 ==
+====================================== Document ID from session Value is 426 ==
+===================================== docName in the selected value is test3 ==
+==================================== ddAcadYear1 in the selected value is 28 ==
+====================================== docTerm in the selected value is Fall ==
+===================== docDate in the selected value is 9/12/2022 12:00:00 AM ==
+=========================== Document Name builder in line 601 is 426_9122022 ==
+============= ---- MSTRPAGE:Page_Init            ---------------  Begin ---- ==
+============= ---- MSTRPAGE:Page_Init            ---------------    End ---- ==
+============================================================ Page_Load Begin ==
+============================================================== Page_Load End ==
+============= ---- MSTRPAGE:Page_Load            ---------------  Begin ---- ==
