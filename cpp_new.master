@@ -1,0 +1,272 @@
+<%-- ============================================================================================== --%>
+<%@ Master Language="VB" CodeFile="cpp_new.master.vb" Inherits="cpp_v2a_master" %>
+<%@ Import Namespace="System.Net.Mail" %>
+<%@ Import Namespace="System.Web.Security" %>
+<%@ Import Namespace="System.Data" %>
+<%@ Import Namespace="System.IO" %>
+<%-- NOTE: System.Data.OracleClient is deprecated; prefer Oracle ODP.NET (Oracle.ManagedDataAccess). --%>
+<%-- ============================================================================================== --%>
+<script runat="server">
+    ' Avoid long-lived master-scope instances unless stateless.
+    'Dim MC  As New Master_Code()
+    'Dim LDAP As New LDAP()
+</script>
+<script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+<script src="/common/green-and-gold/assets/js/nav.js"></script>
+<script crossorigin="anonymous" defer="defer" integrity="sha384-FW78RPcSpi13vjx77nPWQIrQbNSLkPBopb0qGzLCxD2x4Kr6FA8V05C/6cpgkKPL" src="https://pro.fontawesome.com/releases/v5.10.1/js/all.js"></script>
+<%-- ============================================================================================== --%>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en">
+	<head runat="server">
+		<!-- Required meta tags -->
+		<!-- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -->
+		<meta charset="utf-8" />
+		<meta content="ie=edge" http-equiv="X-UA-Compatible"/>
+		<!-- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -->
+		<meta content="width=device-width, initial-scale=1, shrink-to-fit=no" name="viewport"/>
+		<!-- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -->
+		<!-- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -->
+		<!-- - Google Tag Manager  - - - - - - - - - - - - - - - - - - - -  - - - - - - - - - - - - - - - -->
+		<script>
+			(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+			new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+			j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+			'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+			})(window,document,'script','dataLayer','GTM-PHWQ6QT');
+		</script>			
+		<!-- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -->
+		<!-- - Favicon images   - - - - - - - - - - - - - - - - - - - -  - - - - - - - - - - - - - - - -->
+		<!-- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -->
+		<!-- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -->
+		<link rel="icon" href="/common/green-and-gold/assets/icons/gg-favicon.svg" type="image/svg+xml" />
+		<link rel="icon" href="/common/green-and-gold/assets/icons/gg-favicon.ico" type="image/x-icon" />
+		<!-- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -->
+		<!-- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -->		
+		<!-- anav script -->
+		<!-- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -->
+		<!-- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -->
+		<script src="/common/green-and-gold/assets/js/nav.js"></script>
+		<!-- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -->
+		<!-- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -->
+		<!-- accordion script -->
+		<!-- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -->
+		<!-- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -->
+		<script src="/common/green-and-gold/assets/js/accordion.js"></script>
+		<!-- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -->
+		<!-- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -->
+		<link rel="stylesheet" 
+			href="https://use.typekit.net/fia5dle.css" />
+			<!-- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -->
+		<!-- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -->
+		<!-- Styling sheets -->		
+		<!-- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -->
+		<!-- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -->
+		<link rel="stylesheet" media = "screen"
+					href="/common/green-and-gold/assets/css/gg-header-footer.css" />
+		<link rel="stylesheet" media = "screen"
+					type  = "text/CSS"
+					href="/common/green-and-gold/assets/css/mycpp.css" />
+		
+		<link rel="stylesheet" media = "screen"
+					href="/common/green-and-gold/assets/css/cpp-fonts.css" />
+		<link rel="stylesheet" media = "screen"
+					href="/common/green-and-gold/assets/css/index.css" />
+		<link rel="stylesheet" 
+			href="https://use.typekit.net/fia5dle.css" />		
+	</head>
+	<body>
+		<a class="skip-to-content-link" href="#main">Skip to content</a>
+		<!--#include virtual="/common/green-and-gold/assets/includes/header.shtml" -->
+		<!-- Sub-navigation -->
+		<header class="sub-nav">
+			<nav class="container" id="subNavContainer">
+				<!-- This is full width screen menu structure -->
+				<ul class="row sub-nav__links">					
+					<li class="sub-nav__link ">						
+						<a style ="font-size:small;" class="button__proxima sub-nav__link--default" href="https://academic-dev.cpp.edu/senate/default.aspx" tabindex="0">Home</a>
+					</li>
+					<style>
+						.update__position {
+							list-style:none; 
+							padding:0; 
+							margin-top:-12px;
+  							display:flex; 
+							align-items:center; 
+							gap:.25rem;
+						}
+					</style>	
+					<asp:Panel ID="LeftNav_ManagerView" runat="server" visible="True" CssClass="sub-nav__link update__position">
+						<li class="sub-nav__link">
+							<button aria-expanded="false" style ="font-size:small;" class="button__proxima sub-nav__link--default" data-bs-toggle="dropdown">
+								Analyst View 
+								<svg xmlns="http://www.w3.org/2000/svg" class="chevron" fill="none" height="9" viewBox="0 0 14 9" width="14">
+									<path d="M1 1L7 7L13 1" stroke="#005030" stroke-width="2"></path>
+								</svg>
+							</button>
+							<ul class="dropdown-menu sub-dropdown">
+								<li>   
+									<a style ="font-size:small;"class="dropdown-item bs_dropdown_button__proxima" 
+										href="https://academic-dev.cpp.edu/senate2/Admin/default.aspx" 
+										tabindex="0">
+										Admin Home
+									</a>                                         		
+								</li>										
+							</ul>
+						</li>
+					</asp:Panel>
+					
+					<li class="sub-nav__link ">
+						<a style ="font-size:small;" 
+							class="button__proxima sub-nav__link--default" 
+							href="https://academic-dev.cpp.edu/senate2/logout.aspx" 
+							tabindex="0">
+							Calendar
+						</a>
+					</li>
+		
+				</ul>										
+				<script type="text/javascript">
+					$("#subNavContainer").attr("aria-label", "${display_name}")
+				</script>
+				<script type="text/javascript">
+					$(".button").attr("data-dropdown-id", "dropdownMenuBtn").on("click", function(event) {
+						var dropdownMenu = $("#dropdownMenu");
+						var nestedDropdownMenus = $(".sub-nav__nested-dropdown");
+						
+						if ($(this).attr("aria-expanded") === "false") {
+							$(this).attr("aria-expanded", "true");
+						} else {
+							$(this).attr("aria-expanded", "false");
+						}
+
+						toggleDropdown(dropdownMenu);;
+						
+						// close all nested dropdown menus if open
+						nestedDropdownMenus.each(function() {
+							if ($(this).hasClass("show")) {
+								$(this).removeClass("show");
+								$(this).addClass("hidden");
+							}
+						})
+					})
+					$(".sub-nav__nested-button").on("click", function(event) {
+						var currentButtonId = $(this).attr("id")
+						var nestedDropdownMenu = $(`#nestedDropdownMenu--${currentButtonId}`)
+						$(this).find(".chevron").toggleClass("active");
+
+						if ($(this).attr("aria-expanded") === "false") {
+							$(this).attr("aria-expanded", "true");
+						} else {
+							$(this).attr("aria-expanded", "false");
+						}
+
+						toggleDropdown(nestedDropdownMenu);
+					})
+					function toggleDropdown(menu) {
+						if (menu.hasClass("hidden")) {
+							menu.removeClass("hidden");
+							menu.addClass("show");
+							
+							//add click listener to check for clicks outside of the nav
+							//https://stackoverflow.com/questions/152975/how-do-i-detect-a-click-outside-an-element/3028037#3028037
+							$(document).click(function(event) { 
+								var $target = $(event.target);
+								if(!$target.closest('#subNavContainer').length) {
+									closeDropdown(menu);
+								}
+							});
+							
+							//add listener for escape key
+							$(document).on('keydown', function(event) {
+								if (event.key == "Escape") {
+									closeDropdown(menu);
+							}});
+						} else {
+							menu.removeClass("show");
+							menu.addClass("hidden");
+						}
+					}
+
+					function closeDropdown(menu) {
+						var dropdownMenu = $("#dropdownMenu");
+						var nestedDropdownMenus = $(".sub-nav__nested-dropdown");  
+						$(".button").attr("data-dropdown-id", "dropdownMenuBtn").attr("aria-expanded", "false");
+						nestedDropdownMenus.each(function() {
+							if ($(".button").attr("data-dropdown-id", "dropdownMenuBtn").hasClass("show")) {
+								$(".button").attr("data-dropdown-id", "dropdownMenuBtn").removeClass("show");
+								$(".button").attr("data-dropdown-id", "dropdownMenuBtn").addClass("hidden");
+							}
+						})
+						menu.removeClass("show");
+						menu.addClass("hidden");
+					}
+
+				</script>
+			</nav>	
+		</header>	
+
+		<form runat="server" id="main" class="cqw-wrapper">
+			<!-- Page title / hero -->
+			<div class="organism-spacer">
+				<section class="content-sub-page">
+					<div class="container">
+						<div class="row">
+							<div class="col-6 col-lg-8">
+								<h1 class="h2__proxima content-sub-page__header">
+									<asp:ContentPlaceHolder ID="PageTitleContent" runat="server" />
+								</h1>
+							</div>
+						</div>
+					</div>
+				</section>
+			</div>
+			<!-- Main layout -->
+			<div class="organism-spacer cta-green-card__header none spacer__padding-bottom--small">
+                <section class="standard-text body2 cta-green-card" id="content-section-1">
+                    <div class="container">
+                        <div class="row">
+                            <header class="cta-green-card__header text-start col-12 col-sm-8">
+                                    <h2 class="h4__proxima">
+										<asp:ContentPlaceHolder ID="PageIntroContent" runat="server" />
+									</h2>
+                            </header>
+                        </div>
+                        <div class="row">
+                            <div class="body2 text-start col-12 col-sm-8">
+								<asp:ContentPlaceHolder ID="PageContent" runat="server" />
+							</div>
+                       </div>
+					</div>
+                </section>
+            </div>
+			<!-- Footer (local panel content) -->
+			<asp:Panel ID="PNL_FormFooter" runat="server">
+				<div class="footer__gradient-section" >
+					<div class="container">
+						<div class="row">
+							<div class="col-12 col-lg-4">
+								<h3 style ="font-size:small;"class="footer__gradient-header">To Logout: Close Window</h3>
+							</div>
+							<div class="col-12 col-lg-8 footer__gradient-socials-wrapper">
+								<h3 style ="font-size:small;" class="footer__gradient-social-header">
+									<asp:Label ID="LBL_UserName" runat="server" ToolTip="Signed in user" style ="font-size:small;"/>
+								</h3>
+								<div class="footer__gradient-social-header button2__transducer">
+									
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</asp:Panel>
+
+			<!-- CPP global footer include (requires IIS SSI) -->
+			<!--#include virtual="/common/green-and-gold/assets/includes/footer.shtml" -->
+
+			<!-- Scripts -->
+	
+			<asp:ContentPlaceHolder ID="ScriptsContent" runat="server" />
+		</form>
+	</body>
+</html>
